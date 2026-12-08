@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seif Amari – Business Central Entwickler, Wien</title>
+<meta name="description" content="Seif Amari, Senior Software Entwickler für Microsoft Dynamics NAV und Business Central in Wien: Upgrades auf BC 29, AL-Extensions, Schnittstellen.">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* VOICE  everyday-professional: eine Entwickler-Homepage, selbstbewusst, ruhig, präzise
+   IDEA   ein Linienplan der Wiener Verkehrsbetriebe: Versionen sind Stationen, ein Upgrade ist eine Fahrt
+   PICTURE die Linienkarte im Hero: Standardpfad hält an jeder Station, Seifs Linie fährt direkt nach BC 29
+   COLOUR Petrol #0c4744 als Fläche, Papierweiß, Linien-Mint #63d6c1, Signal-Orange #ff6b3d für die direkte Linie
+   TYPE   Archivo Expanded 800 für Namen und Titel, Archivo für Text
+   LAYOUT Laptop: Name oben links, Karte breit darunter über die ganze Fläche; Telefon: Name, Karte senkrecht, Inhalt */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071d1c);--ink:light-dark(#0d1d1c,#e8f1ef);--mute:light-dark(#4d615f,#9fb4b1);--petrol:#0c4744;--deep:#082f2d;--mint:#63d6c1;--sig:#ff6b3d;--paper:#f4faf8;--line:light-dark(#d5e3e0,#1d3a38);--card:light-dark(#f2f8f6,#0c2826)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,44px)}
+h3{font-size:18px;font-stretch:110%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.lede{color:var(--mute);max-width:62ch;margin:14px 0 0;font-size:17px}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--petrol);color:var(--paper);padding:12px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-stretch:125%;letter-spacing:-.01em}
+.mark i{width:22px;height:22px;border-radius:50%;border:5px solid var(--sig);background:var(--paper)}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{background:rgba(255,255,255,.12)}
+@media(max-width:720px){.top nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.top nav a{flex:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#start"><i></i>Seif Amari</a>
+  <nav aria-label="Seitenbereiche">
+    <a href="#upgrades">Upgrades</a><a href="#arbeitsweise">Arbeitsweise</a><a href="#projekte">Projekte</a><a href="#zertifikate">Zertifikate</a><a href="#werdegang">Werdegang</a><a href="#kontakt">Kontakt</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{background:var(--petrol);color:var(--paper);padding-bottom:0}
+.hero .head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(44px,7.4vw,96px);line-height:.95}
+.hero .role{font-size:clamp(18px,1.8vw,22px);font-weight:600;margin:18px 0 0;color:var(--mint)}
+.hero p.intro{margin:0;font-size:17px;color:#cfe6e1;max-width:46ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.facts span{border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.map{position:relative;height:clamp(300px,34vw,400px);margin-top:clamp(28px,4vw,48px)}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map svg text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:var(--petrol);stroke-width:5px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 28px;padding:18px 0 28px;font-size:14px;color:#cfe6e1;border-top:1px solid rgba(255,255,255,.16)}
+.legend b{display:inline-block;width:34px;height:6px;border-radius:3px;vertical-align:middle;margin-right:8px}
+@media(max-width:760px){.hero .head{grid-template-columns:minmax(0,1fr)}.map{height:520px}}
+</style>
+<section class="band hero" id="start"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Seif Amari</h1>
+      <p class="role">Senior Software Entwickler für Microsoft Dynamics NAV &amp; Business Central</p>
+    </div>
+    <div>
+      <p class="intro">Ich bringe über Jahrzehnte gewachsene NAV-Systeme ins aktuelle Business Central. Danach sind sie wartbar, upgrade-sicher und bereit für die Cloud – ohne verlorene Daten und ohne gebrochene Prozesse.</p>
+      <div class="facts"><span>Wien</span><span>MB-820 zertifiziert</span><span>AL · C/AL · C#</span></div>
+    </div>
+  </div>
+  <div class="map" aria-label="Linienkarte: Der Standardpfad führt über mehrere Zwischenversionen, die direkte Linie fährt von alten NAV-Versionen ohne Umweg nach Business Central 29." role="img"><svg id="map"></svg></div>
+  <div class="legend"><span><b style="background:#63d6c1;opacity:.55"></b>Standardpfad über Zwischenversionen</span><span><b style="background:#ff6b3d"></b>Direkte Linie: C/AL → AL, Daten direkt in die Zielversion</span><span>Vereinfacht dargestellt</span></div>
+</div></section>
+
+<style>
+.ups{display:grid;gap:0;margin-top:32px;border-top:2px solid var(--ink)}
+.up{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) max-content;gap:8px 24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.up h3{font-size:clamp(18px,2vw,22px)}
+.up h3 small{display:block;font-size:14px;font-weight:500;font-stretch:100%;color:var(--mute);margin-top:4px;letter-spacing:0}
+.track{height:18px;border-radius:9px;background:var(--card);position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--petrol)}
+:root[data-theme=dark] .track i{background:var(--mint)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .track i{background:var(--mint)}}
+.track.test i{background:repeating-linear-gradient(90deg,var(--sig) 0 10px,transparent 10px 16px);opacity:.9}
+.up .n{font-weight:800;font-stretch:115%;font-size:20px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.up{grid-template-columns:minmax(0,1fr) max-content}.up .track{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band" id="upgrades"><div class="wrap">
+  <h2>Upgrades nach Business Central 29</h2>
+  <p class="lede">Individuelle Objekte sind der Teil eines Systems, den Microsoft nicht mitliefert: die Anpassungen eines Unternehmens. Je mehr davon, desto schwieriger das Upgrade.</p>
+  <div class="ups" id="ups"></div>
+</div></section>
+
+<style>
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:32px 40px;margin-top:36px}
+.way{border-top:4px solid var(--petrol);padding-top:16px}
+.way:nth-child(2){border-color:var(--mint)}.way:nth-child(3){border-color:var(--sig)}
+.way p{margin:10px 0 0;color:var(--mute)}
+.daily{margin-top:48px;display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:20px 40px;background:var(--card);border-radius:20px;padding:clamp(20px,3vw,36px)}
+.daily ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.daily li b{font-stretch:110%}
+.mods{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:640px){.daily{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="arbeitsweise" style="padding-top:0"><div class="wrap">
+  <h2>So arbeite ich</h2>
+  <div class="ways">
+    <div class="way"><h3>Standard bleibt Standard</h3><p>Anpassungen entstehen als Extensions, über Events, ohne Eingriffe in den Basiscode. So bleibt das System bei jedem Microsoft-Update upgrade-sicher.</p></div>
+    <div class="way"><h3>Cloud-fähig von Anfang an</h3><p>Datei-Zugriffe laufen über cloud-taugliche Muster statt über reine On-Prem-Schnittstellen. Das Ergebnis ist bereit für die Cloud.</p></div>
+    <div class="way"><h3>Daten zuerst</h3><p>Vor jedem Go-live gibt es eine Testmigration, einen Datenabgleich und die Abnahme mit dem Kunden. Live geht nur, was nachweislich stimmt.</p></div>
+    <div class="way"><h3>Der passende Weg statt des längsten</h3><p>Wo es fachlich sinnvoll ist, konvertiere ich C/AL nach AL, baue Anpassungen sauber neu auf und migriere die Daten direkt in die Zielversion. Weniger Zwischenschritte, weniger Fehlerquellen.</p></div>
+    <div class="way"><h3>Sauberer Code als Standard</h3><p>Microsofts AL-Guidelines, konsistente Benennung, nachvollziehbare Struktur – einheitlich über tausende Objekte, damit das nächste Team sich sofort zurechtfindet.</p></div>
+  </div>
+  <div class="daily">
+    <h3>Außerdem im Alltag</h3>
+    <div>
+      <ul>
+        <li><b>Reports</b> – RDLC- und Word-Layouts, mehrblättrige Excel-Exporte mit Formeln</li>
+        <li><b>Extensions</b> – eigene Produkte wie Dirigent Bau und BC Lotse, dazu Schnittstellen, Job-Queue-Prozesse und Berechtigungssätze</li>
+        <li><b>Scripting &amp; Betrieb</b> – PowerShell, BcContainerHelper, BC-Container, Deployments</li>
+        <li><b>.NET &amp; JavaScript</b> – C#-Erweiterungen und Control Add-ins</li>
+      </ul>
+      <p class="mods" style="margin-top:18px">Module: Finanzbuchhaltung, Verkauf, Logistik, Personal, Projekte, Dimensionen</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.proj{background:var(--deep);color:var(--paper)}
+.proj .lede{color:#a9c9c3}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 48px;margin-top:36px;align-items:center}
+.feature h3{font-size:clamp(24px,2.6vw,32px)}
+.feature ul{margin:16px 0 0;padding-left:20px;color:#d4e8e4}
+.feature li{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{background:rgba(99,214,193,.14);color:var(--mint);border-radius:999px;padding:5px 12px;font-size:14px}
+.portal{position:relative;aspect-ratio:4/3;max-height:400px;width:100%}
+.portal svg{width:100%;height:100%}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:20px;margin-top:56px}
+.prod{border:1.5px solid rgba(255,255,255,.18);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.prod p{margin:0;color:#c3dcd7;font-size:15px}
+.prod .st{margin-top:auto;font-size:14px;color:var(--sig);font-weight:700}
+.sub{margin:56px 0 0;font-size:clamp(20px,2.2vw,26px)}
+.list{margin-top:16px;border-top:1px solid rgba(255,255,255,.2)}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,14em);gap:6px 24px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.row b{font-stretch:110%}
+.row span{color:#c3dcd7}
+.row em{font-style:normal;color:var(--mint);font-size:14px}
+@media(max-width:760px){.feature{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band proj" id="projekte"><div class="wrap">
+  <h2>Projekte</h2>
+  <p class="lede">Ein Cloud-Projekt auf Azure, eigene Produkte rund um Business Central und Websites für Unternehmen aus Wien.</p>
+  <div class="feature">
+    <div>
+      <h3>Hausportal – Cloud-Plattform auf Azure</h3>
+      <p style="margin:12px 0 0;color:#d4e8e4">Mandantenfähige Plattform für Facility-Service, Hausverwaltungen, Bewohner, Eigentümer und Dienstleister – als eigenes Projekt konzipiert und bis zum lauffähigen Stand umgesetzt.</p>
+      <ul>
+        <li>Schadensmeldung per Smartphone und QR-Code, Ticketnummern, 9-stufiger Status-Prozess</li>
+        <li>White-Label je Kunde, strikte Trennung über Azure SQL Row-Level Security</li>
+        <li>Deployment auf Azure Container Apps, Infrastruktur als Code mit Bicep, Azure Blob Storage</li>
+        <li>82 automatisierte Tests mit Schwerpunkt Mandantentrennung</li>
+      </ul>
+      <div class="chips"><span>.NET 10</span><span>.NET Aspire</span><span>Azure SQL</span><span>Container Apps</span><span>React</span><span>OpenTelemetry</span></div>
+    </div>
+    <div class="portal" aria-hidden="true"><svg id="portal" viewBox="0 0 400 300"></svg></div>
+  </div>
+
+  <h3 class="sub">Eigene Produkte</h3>
+  <div class="trio">
+    <div class="prod"><h3>Dirigent Bau</h3><p>Branchenlösung für österreichische Bauunternehmen in Business Central: ÖNORM-LV-Import, Kalkulation, Aufmaß, Abschlagsrechnung, Deckungs- und Haftrücklass.</p><span class="st">In Entwicklung</span></div>
+    <div class="prod"><h3>BC Lotse</h3><p>Rollenbasierter Zugriff auf Business-Central-Daten, abgesichert über die Berechtigungen jedes Benutzers, betrieben auf dem Server des Kunden.</p><span class="st">In Entwicklung</span></div>
+    <div class="prod"><h3>ONLV-PDF-Konverter</h3><p>Leistungsverzeichnisse nach ÖNORM A 2063 als Angebots- oder Auftrags-PDF und zurück, Auspreisen inklusive – läuft komplett im Browser.</p><span class="st">In Entwicklung</span></div>
+  </div>
+
+  <h3 class="sub">Websites &amp; Open Source</h3>
+  <div class="list">
+    <div class="row"><b>Loriel</b><span>Online-Shop für ein Blumen- und Geschenkgeschäft in Wien, zweisprachig</span><em><a href="https://loriel-omega.vercel.app">loriel-omega.vercel.app</a></em></div>
+    <div class="row"><b>Lashbabes Vienna</b><span>Website für ein Wimpernstudio mit Online-Terminbuchung und Stripe-Zahlung</span><em>Next.js · Stripe</em></div>
+    <div class="row"><b>Vectrans</b><span>Firmenwebsite für ein Transportunternehmen mit SEO und Google Search Console</span><em><a href="https://vectrans.at">vectrans.at</a></em></div>
+    <div class="row"><b>claude-bc-skills</b><span>Open-Source-Sammlung: BC-28-Standardobjekte zum Nachschlagen, 254 AL-Muster und eine überarbeitete AL-Guideline</span><em><a href="https://github.com/seifamiri36-prog/claude-bc-skills">auf GitHub</a></em></div>
+  </div>
+</div></section>
+
+<style>
+.certs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 48px;margin-top:32px;align-items:start}
+.badge{background:var(--petrol);color:var(--paper);border-radius:22px;padding:28px;display:grid;gap:10px}
+.badge .code{font-size:clamp(48px,6vw,76px);white-space:nowrap;font-weight:900;font-stretch:125%;line-height:.9;color:var(--mint)}
+.badge a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.clist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.clist li{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.clist small{color:var(--mute);white-space:nowrap}
+.next{margin-top:14px;color:var(--mute);font-size:15px}
+@media(max-width:760px){.certs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="zertifikate"><div class="wrap">
+  <h2>Zertifikate</h2>
+  <div class="certs">
+    <div class="badge">
+      <span class="code">MB-820</span>
+      <b>Microsoft Certified: Dynamics 365 Business Central Developer Associate</b>
+      <span>Erworben im August 2026</span>
+      <a href="https://learn.microsoft.com/api/credentials/share/de-de/SeifAmari-3925/DBEB358D3CDF08ED?sharingId=A010CCA5438F0EB7">Nachweis bei Microsoft prüfen</a>
+    </div>
+    <div>
+      <ul class="clist">
+        <li><span>LPBC 5 · Business Central Solution Designer</span><small>Learn4D365 · 2023</small></li>
+        <li><span>LPBC 4 · Business Central AL-Developer</span><small>Learn4D365 · 2023</small></li>
+        <li><span>LPBC 3 · Grundlagen der Entwicklung</span><small>Learn4D365 · 2023</small></li>
+        <li><span>AL-App-Entwicklung</span><small>Learn4D365 · 2023</small></li>
+        <li><span>AL-Programmierung Cookbook</span><small>Learn4D365 · 2023</small></li>
+        <li><span>AL-Programmierung Grundkurs</span><small>Learn4D365 · 2023</small></li>
+        <li><span>Report Design mit Business Central</span><small>Learn4D365 · 2023</small></li>
+        <li><span>Git &amp; Azure DevOps mit Business Central</span><small>Learn4D365 · 2023</small></li>
+      </ul>
+      <p class="next">Als Nächstes: AZ-900 und MB-800. Alle Nachweise im <a href="https://www.credential.net/profile/seifamari339241/wallet">Zertifikats-Wallet</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.career{background:var(--card)}
+.line{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.line::before{content:"";position:absolute;left:0;right:0;top:13px;height:8px;border-radius:4px;background:var(--petrol)}
+.line li{position:relative;padding:44px 16px 0 0}
+.line li::before{content:"";position:absolute;top:2px;left:0;width:30px;height:30px;border-radius:50%;background:var(--bg);border:7px solid var(--petrol)}
+.line li:last-child::before{border-color:var(--sig)}
+.line time{font-weight:800;font-stretch:115%;font-size:15px;white-space:nowrap}
+.line b{display:block;margin-top:4px;font-stretch:110%}
+.line span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+@media(max-width:860px){.line{grid-template-columns:minmax(0,1fr);gap:22px}.line::before{left:11px;right:auto;top:0;bottom:0;width:8px;height:auto}.line li{padding:0 0 0 52px}.line li::before{top:0}}
+</style>
+<section class="band career" id="werdegang"><div class="wrap">
+  <h2>Werdegang</h2>
+  <ol class="line">
+    <li><time>2015 – 2022</time><b>HTL Spengergasse</b><span>Medizininformatik, Diplomarbeit: Web-App für den Lebensmitteleinkauf</span></li>
+    <li><time>2023 – 2024</time><b>NAVAX Consulting</b><span>AL- und C/AL-Entwicklung in NAV und Business Central</span></li>
+    <li><time>2024</time><b>Network Dimensions</b><span>NAV und Business Central in der Baubranche</span></li>
+    <li><time>2025</time><b>Standard IT Business Solutions</b><span>Anpassungen und Upgrades für NAV und Business Central</span></li>
+    <li><time>seit 2025</time><b>Business Data Solutions</b><span>Senior Software Entwickler, verantwortlich für NAV-→-BC-Upgrades</span></li>
+  </ol>
+</div></section>
+
+<style>
+.contact{background:var(--petrol);color:var(--paper)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.contact h2{font-size:clamp(36px,5vw,64px)}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 20px;border-radius:14px;background:rgba(255,255,255,.08);text-decoration:none;font-weight:700}
+.links a:hover{background:rgba(255,255,255,.16)}
+.links a span{font-weight:400;color:#bcdad4;font-size:15px;overflow-wrap:anywhere;text-align:right}
+footer{background:var(--deep);color:#9fc2bb;font-size:14px;padding:20px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="kontakt"><div class="wrap">
+  <h2>Kontakt</h2>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/seif-amari-a5b367285">LinkedIn <span>Seif Amari</span></a>
+    <a href="https://github.com/seifamiri36-prog">GitHub <span>seifamiri36-prog</span></a>
+    <a href="mailto:seifamiri36@gmail.com">E-Mail <span>seifamiri36@gmail.com</span></a>
+  </div>
+</div></section>
+<style>
+.legal{background:var(--deep);color:#cfe3df;padding:clamp(32px,4vw,56px) max(5vw,16px) 8px;font-size:14px;line-height:1.6}
+.legal .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 56px;border-top:1px solid rgba(255,255,255,.14);padding-top:28px}
+.legal h2{font-size:18px;font-stretch:110%;color:var(--paper);margin-bottom:10px}
+.legal p{margin:0 0 10px;max-width:72ch}
+.legal a{color:var(--mint)}
+@media(max-width:760px){.legal .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="legal" id="impressum"><div class="wrap">
+  <div>
+    <h2>Impressum</h2>
+    <p>Offenlegung gemäß § 25 Mediengesetz</p>
+    <p>Medieninhaber: Seif Amari, Wien<br>E-Mail: <a href="mailto:seifamiri36@gmail.com">seifamiri36@gmail.com</a></p>
+    <p>Inhalt: persönliche Vorstellung als Software-Entwickler für Microsoft Dynamics NAV und Business Central.</p>
+  </div>
+  <div id="datenschutz">
+    <h2>Datenschutz</h2>
+    <p>Diese Website setzt keine Cookies, verwendet kein Tracking und keine Analyse-Tools. Schriften werden direkt von dieser Website geladen, nicht von Drittanbietern.</p>
+    <p>Gehostet wird die Seite bei Vercel Inc. (USA). Beim Aufruf verarbeitet Vercel technisch notwendige Zugriffsdaten wie IP-Adresse, Zeitpunkt und Browser-Angaben, um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden; Vercel stützt das auf die EU-Standardvertragsklauseln.</p>
+    <p>Wenn Sie mir eine E-Mail schreiben, nutze ich Ihre Angaben nur, um Ihre Anfrage zu beantworten. Links zu LinkedIn und GitHub übertragen erst beim Anklicken Daten an diese Anbieter.</p>
+    <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch. Verantwortlich ist Seif Amari, erreichbar unter der oben genannten E-Mail-Adresse. Beschwerden können Sie bei der österreichischen Datenschutzbehörde einbringen (<a href="https://www.dsb.gv.at">dsb.gv.at</a>).</p>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>Seif Amari · Wien</span><span><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span><span>Software Entwicklung für Microsoft Dynamics NAV &amp; Business Central</span></div></footer>
+
+<script>
+{
+const UPS=[
+ {from:"NAV 2009",what:"inklusive Testdatenmigration",n:4000,label:"~4.000"},
+ {from:"NAV 5.00",what:"vollständige Datenübernahme",n:1000,label:"1.000+"},
+ {from:"NAV 5.00",what:"vollständige Datenübernahme",n:1000,label:"1.000+"},
+ {from:"NAV 2013",what:"1:1-Datenübernahme",n:800,label:"< 1.000"},
+ {from:"NAV 2018",what:"Testmigration – alle Tests bestanden",n:0,label:"Test"}
+];
+const max=4000;
+document.getElementById('ups').innerHTML=UPS.map(u=>`<div class="up"><h3>${u.from} → BC 29<small>${u.what}</small></h3><div class="track${u.n?'':' test'}"><i style="width:${u.n?Math.max(6,u.n/max*100):100}%"></i></div><span class="n">${u.label}${u.n?' <small style="font-size:13px;font-weight:500;color:var(--mute)">Objekte</small>':''}</span></div>`).join('');
+
+const ST=["NAV 5.00","NAV 2009","NAV 2013","NAV 2018","BC 14","BC 29"];
+const s=document.getElementById('map');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let anim=null;
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const vert=W<560;
+  const pts=ST.map((t,i)=>{const f=i/(ST.length-1);return vert?{x:W*.28,y:40+f*(H-90),t}:{x:40+f*(W-80),y:H*.62+(i%2?-28:28),t}});
+  const a=pts[0],z=pts[pts.length-1];
+  const std=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
+  const dir=vert?`M${a.x} ${a.y} C ${W*.95} ${a.y+40}, ${W*.95} ${z.y-40}, ${z.x} ${z.y}`:`M${a.x} ${a.y} C ${a.x+W*.25} ${H*.04}, ${z.x-W*.25} ${H*.04}, ${z.x} ${z.y}`;
+  const lab=(p,i)=>{const last=i===pts.length-1;const fs=last?20:15;const w=last?800:600;
+    if(vert)return `<text x="${p.x-22}" y="${p.y+5}" text-anchor="end" font-size="${fs}" font-weight="${w}" fill="${last?'#fff':'#cfe6e1'}">${p.t}</text>`;
+    const below=i%2===0;return `<text x="${p.x}" y="${p.y+(below?40:-26)}" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${last?'#fff':'#cfe6e1'}">${p.t}</text>`};
+  const stops=pts.map((p,i)=>{const end=i===0||i===pts.length-1;return `<circle cx="${p.x}" cy="${p.y}" r="${end?13:9}" fill="#f4faf8" stroke="${end?'#ff6b3d':'#63d6c1'}" stroke-width="${end?7:5}"/>`}).join('');
+  const cap=vert?`<text x="${W*.62}" y="${H*.5}" text-anchor="middle" font-size="15" font-weight="700" fill="#ff6b3d">direkt</text>`:`<text x="${W/2}" y="${H*.33}" text-anchor="middle" font-size="16" font-weight="700" fill="#ff6b3d">direkt: C/AL → AL, Daten in die Zielversion</text>`;
+  const std2=vert?`<text x="${a.x-22}" y="${H-12}" text-anchor="end" font-size="13" fill="#9fc2bb">Standardpfad</text>`:`<text x="${W/2}" y="${H-6}" text-anchor="middle" font-size="14" fill="#9fc2bb">Standardpfad: Code- und Daten-Upgrade an jeder Station</text>`;
+  s.innerHTML=`<path d="${std}" fill="none" stroke="#63d6c1" stroke-opacity=".55" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="${std}" fill="none" stroke="#0c4744" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path id="dir" d="${dir}" fill="none" stroke="#ff6b3d" stroke-width="12" stroke-linecap="round"/>
+  ${stops}${pts.map(lab).join('')}${cap}${std2}
+  <g id="cars">${[0,1,2].map(()=>`<rect width="16" height="16" rx="3" x="-8" y="-8" fill="#f4faf8" stroke="#082f2d" stroke-width="2"/>`).join('')}</g>`;
+  const path=s.querySelector('#dir'),L=path.getTotalLength(),cars=[...s.querySelectorAll('#cars rect')];
+  const place=t=>cars.forEach((c,k)=>{const f=((t/5200)+k/3)%1;const p=path.getPointAtLength(f*L);c.setAttribute('transform',`translate(${p.x} ${p.y})`)});
+  if(anim)cancelAnimationFrame(anim);
+  if(reduce){place(1800);return}
+  const loop=t=>{place(t);anim=requestAnimationFrame(loop)};anim=requestAnimationFrame(loop);
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const P=document.getElementById('portal');
+const tiles=[["Gemeldet","#63d6c1"],["In Prüfung","#63d6c1"],["Beauftragt","#ff6b3d"],["Erledigt","#f4faf8"]];
+P.innerHTML=`<rect x="20" y="20" width="360" height="260" rx="22" fill="#0c4744"/>
+<rect x="20" y="20" width="360" height="44" rx="22" fill="#11605b"/><rect x="20" y="44" width="360" height="20" fill="#11605b"/>
+<circle cx="48" cy="42" r="8" fill="#ff6b3d"/><text x="66" y="47" font-size="15" font-weight="700" fill="#f4faf8" font-family="Archivo,sans-serif">Meldungen</text>
+${tiles.map((t,i)=>`<g transform="translate(40 ${82+i*46})"><rect width="244" height="36" rx="10" fill="#082f2d"/><rect width="6" height="36" rx="3" fill="${t[1]}"/><text x="18" y="23" font-size="14" fill="#d4e8e4" font-family="Archivo,sans-serif">Ticket ${2041+i}</text><text x="232" y="23" text-anchor="end" font-size="13" font-weight="700" fill="${t[1]}" font-family="Archivo,sans-serif">${t[0]}</text></g>`).join('')}
+<g transform="translate(300 214)"><rect width="56" height="56" rx="8" fill="#f4faf8"/>${[[6,6],[32,6],[6,32]].map(([x,y])=>`<rect x="${x}" y="${y}" width="18" height="18" fill="#082f2d"/><rect x="${x+5}" y="${y+5}" width="8" height="8" fill="#f4faf8"/>`).join('')}<rect x="36" y="36" width="6" height="6" fill="#082f2d"/><rect x="44" y="44" width="6" height="6" fill="#082f2d"/><rect x="44" y="34" width="4" height="4" fill="#082f2d"/></g>`;
+}
+</script>
+</body>
+</html>
