@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seif Amari – Business Central Entwickler, Wien</title>
 <meta name="description" content="Seif Amari, Senior Software Entwickler für Microsoft Dynamics NAV und Business Central in Wien. Schwerpunkte: Upgrades auf BC 29, AL-Extensions, Schnittstellen.">
+<link rel="canonical" href="https://seifamari.at/">
+<meta name="theme-color" content="#0c4744">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c4744'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%23f4faf8' stroke='%23ff6b3d' stroke-width='5'/%3E%3C/svg%3E">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="de_AT">
+<meta property="og:url" content="https://seifamari.at/">
+<meta property="og:title" content="Seif Amari – Business Central Entwickler, Wien">
+<meta property="og:description" content="Senior Software Entwickler für Microsoft Dynamics NAV und Business Central. Schwerpunkt: Upgrades gewachsener NAV-Systeme auf BC 29.">
+<meta property="og:image" content="https://seifamari.at/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Seif Amari","url":"https://seifamari.at/","jobTitle":"Senior Software Entwickler für Microsoft Dynamics NAV & Business Central","address":{"@type":"PostalAddress","addressLocality":"Wien","addressCountry":"AT"},"worksFor":{"@type":"Organization","name":"Business Data Solutions"},"knowsAbout":["Microsoft Dynamics 365 Business Central","Microsoft Dynamics NAV","AL","C/AL","C#"],"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Microsoft Certified: Dynamics 365 Business Central Developer Associate (MB-820)"},"sameAs":["https://www.linkedin.com/in/seif-amari-a5b367285","https://github.com/seifamiri36-prog"]}</script>
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -26,11 +39,14 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
 .lede{color:var(--mute);max-width:62ch;margin:14px 0 0;font-size:17px}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--paper);color:#0d1d1c;padding:10px 16px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px}
 :focus-visible{outline:3px solid var(--sig);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip" href="#upgrades">Zum Inhalt springen</a>
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--petrol);color:var(--paper);padding:12px max(5vw,16px)}
@@ -40,10 +56,11 @@ a{color:inherit}
 .top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 .top nav a{text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 .top nav a:hover{background:rgba(255,255,255,.12)}
-@media(max-width:720px){.top nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.top nav a{flex:none}}
+.top nav a[aria-current]{background:rgba(255,255,255,.14);color:var(--mint)}
+@media(max-width:720px){.top{padding-block:6px}.top .wrap{flex-wrap:nowrap;gap:8px}.mark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mark{flex:none;min-height:44px}.top nav{margin-left:0;flex:1;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:28px}.top nav::-webkit-scrollbar{display:none}.top nav a{flex:none}}
 </style>
 <header class="top"><div class="wrap">
-  <a class="mark" href="#start"><i></i>Seif Amari</a>
+  <a class="mark" href="#start"><i></i><span>Seif Amari</span></a>
   <nav aria-label="Seitenbereiche">
     <a href="#upgrades">Upgrades</a><a href="#arbeitsweise">Arbeitsweise</a><a href="#projekte">Projekte</a><a href="#zertifikate">Zertifikate</a><a href="#werdegang">Werdegang</a><a href="#kontakt">Kontakt</a>
   </nav>
@@ -85,7 +102,9 @@ a{color:inherit}
 .up h3{font-size:clamp(18px,2vw,22px)}
 .up h3 small{display:block;font-size:14px;font-weight:500;font-stretch:100%;color:var(--mute);margin-top:4px;letter-spacing:0}
 .track{height:18px;border-radius:9px;background:var(--card);position:relative;overflow:hidden}
-.track i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--petrol)}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--petrol);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ups.pre .track i{transform:scaleX(0)}
+.up .n small{font-size:13px;font-weight:500;color:var(--mute);font-stretch:100%}
 :root[data-theme=dark] .track i{background:var(--mint)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .track i{background:var(--mint)}}
 .track.test i{background:repeating-linear-gradient(90deg,var(--sig) 0 10px,transparent 10px 16px);opacity:.9}
@@ -95,13 +114,21 @@ a{color:inherit}
 <section class="band" id="upgrades"><div class="wrap">
   <h2>Upgrades nach Business Central 29</h2>
   <p class="lede">Individuelle Objekte sind der Teil eines Systems, den Microsoft nicht mitliefert: die Anpassungen eines Unternehmens. Je mehr davon, desto schwieriger das Upgrade.</p>
-  <div class="ups" id="ups"></div>
+  <div class="ups" id="ups">
+    <div class="up"><h3>NAV 2009 → BC 29<small>inklusive Testdatenmigration</small></h3><div class="track"><i style="width:100%"></i></div><span class="n">~4.000 <small>Objekte</small></span></div>
+    <div class="up"><h3>NAV 5.00 → BC 29<small>zwei Upgrades, vollständige Datenübernahme</small></h3><div class="track"><i style="width:25%"></i></div><span class="n">2 × 1.000+ <small>Objekte</small></span></div>
+    <div class="up"><h3>NAV 2013 → BC 29<small>1:1-Datenübernahme</small></h3><div class="track"><i style="width:20%"></i></div><span class="n">&lt; 1.000 <small>Objekte</small></span></div>
+    <div class="up"><h3>NAV 2018 → BC 29<small>Testmigration – alle Tests bestanden</small></h3><div class="track test"><i style="width:100%"></i></div><span class="n">Test</span></div>
+  </div>
 </div></section>
 
 <style>
-.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:32px 40px;margin-top:36px}
+.ways{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 40px;margin-top:36px}
+.way{grid-column:span 2}.way:nth-child(n+4){grid-column:span 3}
+@media(max-width:860px){.ways{grid-template-columns:minmax(0,1fr)}.way,.way:nth-child(n+4){grid-column:auto}}
 .way{border-top:4px solid var(--petrol);padding-top:16px}
-.way:nth-child(2){border-color:var(--mint)}.way:nth-child(3){border-color:var(--sig)}
+.way:nth-child(2),.way:nth-child(5){border-color:var(--mint)}.way:nth-child(3){border-color:var(--sig)}
+.way p{max-width:52ch}
 .way p{margin:10px 0 0;color:var(--mute)}
 .daily{margin-top:48px;display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:20px 40px;background:var(--card);border-radius:20px;padding:clamp(20px,3vw,36px)}
 .daily ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
@@ -252,6 +279,7 @@ a{color:inherit}
 .contact{background:var(--petrol);color:var(--paper)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:end}
 .contact h2{font-size:clamp(36px,5vw,64px)}
+.contact p{margin:16px 0 0;color:#cfe6e1;font-size:17px;max-width:40ch}
 .links{display:grid;gap:10px}
 .links a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 20px;border-radius:14px;background:rgba(255,255,255,.08);text-decoration:none;font-weight:700}
 .links a:hover{background:rgba(255,255,255,.16)}
@@ -261,7 +289,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 @media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band contact" id="kontakt"><div class="wrap">
-  <h2>Kontakt</h2>
+  <div><h2>Kontakt</h2><p>Für fachlichen Austausch zu NAV, Business Central und AL erreichen Sie mich am besten über LinkedIn oder per E-Mail.</p></div>
   <div class="links">
     <a href="https://www.linkedin.com/in/seif-amari-a5b367285">LinkedIn <span>Seif Amari</span></a>
     <a href="https://github.com/seifamiri36-prog">GitHub <span>seifamiri36-prog</span></a>
@@ -295,16 +323,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <script>
 {
-const UPS=[
- {from:"NAV 2009",what:"inklusive Testdatenmigration",n:4000,label:"~4.000"},
- {from:"NAV 5.00",what:"vollständige Datenübernahme",n:1000,label:"1.000+"},
- {from:"NAV 5.00",what:"vollständige Datenübernahme",n:1000,label:"1.000+"},
- {from:"NAV 2013",what:"1:1-Datenübernahme",n:800,label:"< 1.000"},
- {from:"NAV 2018",what:"Testmigration – alle Tests bestanden",n:0,label:"Test"}
-];
-const max=4000;
-document.getElementById('ups').innerHTML=UPS.map(u=>`<div class="up"><h3>${u.from} → BC 29<small>${u.what}</small></h3><div class="track${u.n?'':' test'}"><i style="width:${u.n?Math.max(6,u.n/max*100):100}%"></i></div><span class="n">${u.label}${u.n?' <small style="font-size:13px;font-weight:500;color:var(--mute)">Objekte</small>':''}</span></div>`).join('');
 
+const ups=document.getElementById('ups');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ups.classList.add('pre');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ups.classList.remove('pre');o.disconnect()}},{threshold:.25}).observe(ups)}
+const links=[...document.querySelectorAll('.top nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const spy=()=>{const y=scrollY+innerHeight*.35;let k=-1;secs.forEach((x,i)=>{if(x&&x.offsetTop<=y)k=i});links.forEach((a,i)=>{if(i===k){if(!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');a.scrollIntoView({block:'nearest',inline:'nearest'})}}else a.removeAttribute('aria-current')})};
+addEventListener('scroll',spy,{passive:true});spy();
 const ST=["NAV 5.00","NAV 2009","NAV 2013","NAV 2018","BC 14","BC 29"];
 const s=document.getElementById('map');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
