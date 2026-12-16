@@ -42,6 +42,24 @@ p{margin:0}
 .sign::before{content:"";width:22px;height:22px;border-radius:50%;border:6px solid var(--sig);background:var(--paper);flex:none}
 .sign::after{content:"";height:6px;border-radius:3px;background:currentColor;opacity:.45;flex:0 1 120px}
 .on-paper .sign{color:var(--petrol)}
+.anc{display:block;height:0}
+.stk{position:sticky;z-index:1}
+.anc+.stk:not(.hero),.stk.last{overflow:clip;border-radius:clamp(22px,3.4vw,48px) clamp(22px,3.4vw,48px) 0 0;box-shadow:0 -34px 70px -28px rgba(0,0,0,.6)}
+.stk.last{position:relative;background:var(--night);overflow:clip}
+.stk:not(.hero)>.wrap{transform:scale(calc(1 - var(--c,0)*.07));opacity:calc(1 - var(--c,0)*.75);transform-origin:50% 100%}
+.rv{opacity:0;translate:0 36px;transition:opacity .7s,translate .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}
+.rv.in{opacity:1;translate:none}
+.rail{display:none}
+@media(min-width:1380px){.rail{display:block;position:fixed;left:20px;top:50%;translate:0 -50%;z-index:6;width:44px;height:320px;border-radius:22px;background:rgba(4,21,20,.9);border:1px solid rgba(99,214,193,.25)}
+.rail::before,.rail i{content:"";position:absolute;left:19px;top:24px;bottom:24px;width:6px;border-radius:3px;background:rgba(99,214,193,.3)}
+.rail i{background:var(--sig);transform-origin:top;transform:scaleY(var(--r,0))}
+.rail a{position:absolute;left:12px;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--paper);border:5px solid var(--mint);transition:border-color .3s,scale .3s}
+.rail a.on{border-color:var(--sig)}
+.rail a:hover{scale:1.3}
+.rail a span{position:absolute;left:34px;top:50%;translate:0 -50%;white-space:nowrap;background:var(--paper);color:var(--deep);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.rail a:hover span{opacity:1}
+.rail b{position:absolute;left:11px;width:22px;height:22px;margin-top:-11px;border-radius:6px;background:var(--paper);border:4px solid var(--deep);box-shadow:0 0 0 3px var(--sig);top:calc(24px + var(--r,0)*(100% - 48px))}}
+@media (prefers-reduced-motion:reduce){.stk{position:relative}.stk>.wrap{transform:none!important;opacity:1!important}.rv{opacity:1;translate:none}}
 .skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700}
 .skip:focus{top:12px}
 :focus-visible{outline:3px solid var(--sig);outline-offset:3px;border-radius:4px}
@@ -50,6 +68,7 @@ p{margin:0}
 </head>
 <body>
 <a class="skip" href="#upgrades">Zum Inhalt springen</a>
+<div class="rail" id="rail" aria-hidden="true"><i></i><b></b></div>
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:rgba(8,47,45,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--paper);padding:10px max(5vw,16px)}
@@ -71,23 +90,34 @@ p{margin:0}
 </div></header>
 
 <style>
-.hero{background-color:var(--petrol);background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.3px);background-size:26px 26px;padding-top:clamp(28px,4vw,56px);padding-bottom:0}
+.hero{padding-inline:0;background-color:var(--petrol);background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.3px);background-size:26px 26px;padding-top:clamp(28px,4vw,56px);padding-bottom:0}
 .hero h1{font-size:min(11.8vw,166px);font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.84;margin-left:-.04em;white-space:nowrap}
 .hero h1 b{color:var(--sig);font-weight:inherit}
-.hero .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 56px;align-items:start;margin-top:clamp(20px,3vw,36px);padding-top:clamp(16px,2vw,24px);border-top:6px solid var(--paper)}
+.hero{padding-bottom:0}.hero .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 56px;align-items:start;margin-top:clamp(20px,3vw,36px);padding-top:clamp(16px,2vw,24px);border-top:6px solid var(--paper)}
 .hero .role{font-size:clamp(20px,2.3vw,30px);font-weight:800;font-stretch:110%;line-height:1.15;color:var(--mint);text-wrap:balance}
 .hero p.intro{color:var(--soft);max-width:50ch}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .facts span{background:var(--deep);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;white-space:nowrap}
 .facts span:first-child{background:var(--sig);color:var(--deep)}
-.map{position:relative;height:clamp(300px,32vw,400px);margin-top:clamp(20px,3vw,40px)}
+.hw,.pin{padding-inline:max(5vw,16px)}
+.hw{max-width:calc(1240px + 2*max(5vw,16px))}
+.ride{height:260vh}
+.pin{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:flex-start;overflow:clip}
+.pin .wrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column}
+.ghost{position:absolute;right:-.04em;bottom:64px;z-index:0;font-size:min(19vw,260px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:.8;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.1);background:linear-gradient(90deg,rgba(255,107,61,.3) calc(var(--p,0)*100%),transparent 0);-webkit-background-clip:text;background-clip:text;pointer-events:none}
+.hint{position:absolute;left:0;top:14px;z-index:2;font-stretch:75%;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--mint);opacity:calc(1 - var(--p,0)*6);display:flex;align-items:center;gap:10px}
+.hint::before{content:"↓";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sig);color:var(--deep);font-size:15px;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.map{position:relative;z-index:1;flex:1;min-height:240px;margin-top:clamp(40px,6vh,72px)}
+.map .skip-st{opacity:.32;transition:opacity .4s}
+.map .arr{animation:pulse 1.2s ease-out infinite}
+@keyframes pulse{from{stroke-width:7;stroke-opacity:1}to{stroke-width:46;stroke-opacity:0}}
 .map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .map svg text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:var(--petrol);stroke-width:6px}
-.map .draw{stroke-dasharray:1;animation:draw 1.8s cubic-bezier(.6,0,.2,1) both}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.legend{display:flex;flex-wrap:wrap;gap:10px 28px;padding:18px 0 28px;font-size:14px;color:var(--soft);border-top:1px solid var(--hair)}
+.legend{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px 28px;padding:18px 0 28px;font-size:14px;color:var(--soft);border-top:1px solid var(--hair)}
 .legend b{display:inline-block;width:34px;height:6px;border-radius:3px;vertical-align:middle;margin-right:8px}
-@media(max-width:760px){.hero .head{grid-template-columns:minmax(0,1fr)}.map{height:520px}}
+@media(max-width:760px){.hero .head{grid-template-columns:minmax(0,1fr)}.legend{font-size:12px;gap:4px 16px;padding:10px 0 14px}.ghost{bottom:120px}}
+@media(prefers-reduced-motion:reduce){.ride{height:auto}.pin{position:static;height:auto}.map{min-height:360px}.hint{display:none}}
 
 .tick{background:var(--sig);color:var(--deep);overflow:hidden;padding:14px 0;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(17px,2.2vw,28px);white-space:nowrap;line-height:1}
 .tick div{display:inline-flex;animation:tick 45s linear infinite}
@@ -95,7 +125,8 @@ p{margin:0}
 .tick span::after{content:"";width:.5em;height:.5em;border-radius:50%;border:.14em solid var(--deep);background:var(--paper);margin:0 .9em}
 @keyframes tick{to{transform:translateX(-50%)}}
 </style>
-<section class="band hero" id="start"><div class="wrap">
+<span class="anc" id="start"></span>
+<section class="band hero stk"><div class="wrap hw">
   <h1>Seif Amari<b>.</b></h1>
   <div class="head">
     <p class="role">Senior Software Entwickler für Microsoft Dynamics NAV &amp; Business Central</p>
@@ -104,13 +135,18 @@ p{margin:0}
       <div class="facts"><span>Wien</span><span>MB-820 zertifiziert</span><span>AL · C/AL · C#</span></div>
     </div>
   </div>
-  <div class="map" aria-label="Linienkarte: Der Standardpfad führt über mehrere Zwischenversionen, die direkte Linie fährt von alten NAV-Versionen ohne Umweg nach Business Central 29." role="img"><svg id="map"></svg></div>
-  <div class="legend"><span><b style="background:#63d6c1;opacity:.55"></b>Standardpfad über Zwischenversionen</span><span><b style="background:#ff6b3d"></b>Direkte Linie: C/AL → AL, Daten direkt in die Zielversion</span><span>Vereinfacht dargestellt</span></div>
-</div></section>
-<div class="tick" aria-hidden="true"><div><span>AL</span><span>C/AL</span><span>C#</span><span>Extensions</span><span>Events</span><span>RDLC</span><span>Word-Layouts</span><span>PowerShell</span><span>BcContainerHelper</span><span>Job Queue</span><span>Control Add-ins</span><span>.NET</span><span>Azure</span><span>AL</span><span>C/AL</span><span>C#</span><span>Extensions</span><span>Events</span><span>RDLC</span><span>Word-Layouts</span><span>PowerShell</span><span>BcContainerHelper</span><span>Job Queue</span><span>Control Add-ins</span><span>.NET</span><span>Azure</span></div></div>
+</div>
+  <div class="ride" id="ride"><div class="pin"><div class="wrap">
+    <div class="ghost" aria-hidden="true">BC 29</div>
+    <p class="hint" aria-hidden="true">Scrollen startet die Fahrt</p>
+    <div class="map" aria-label="Linienkarte: Der Standardpfad führt über mehrere Zwischenversionen, die direkte Linie fährt von alten NAV-Versionen ohne Umweg nach Business Central 29." role="img"><svg id="map"></svg></div>
+    <div class="legend"><span><b style="background:#63d6c1;opacity:.55"></b>Standardpfad über Zwischenversionen</span><span><b style="background:#ff6b3d"></b>Direkte Linie: C/AL → AL, Daten direkt in die Zielversion</span><span>Vereinfacht dargestellt</span></div>
+  </div></div></div>
+</section>
 
 <style>
-.ups{background:var(--deep)}
+.ups{background:var(--deep);padding-top:0}
+.ups .tick{margin:0 calc(-1*max(5vw,16px)) clamp(56px,9vw,128px)}
 .board{margin-top:clamp(28px,4vw,56px);background:var(--night);border-radius:clamp(16px,2vw,28px);padding:clamp(14px,2.4vw,36px);border:1px solid rgba(99,214,193,.22);box-shadow:0 30px 80px -30px #000}
 .bhead{display:flex;justify-content:space-between;gap:16px;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:13px;color:var(--mint);padding-bottom:14px}
 .dep{display:grid;grid-template-columns:76px minmax(0,1.1fr) minmax(0,1fr) max-content;gap:10px 28px;align-items:center;padding:clamp(16px,2vw,26px) 0;border-top:1px solid var(--hair)}
@@ -127,7 +163,9 @@ p{margin:0}
 .board.pre .bar i{transform:scaleX(0)}
 @media(max-width:760px){.dep{grid-template-columns:60px minmax(0,1fr);gap:8px 14px}.ln{height:44px;font-size:18px}.dep h3{white-space:normal}.dep .note{grid-column:1/-1}.cnt{grid-column:1/-1;text-align:left}.cnt small{display:inline;margin-left:8px}}
 </style>
-<section class="band ups" id="upgrades"><div class="wrap">
+<span class="anc" id="upgrades"></span>
+<section class="band ups stk"><div class="tick" aria-hidden="true"><div><span>AL</span><span>C/AL</span><span>C#</span><span>Extensions</span><span>Events</span><span>RDLC</span><span>Word-Layouts</span><span>PowerShell</span><span>BcContainerHelper</span><span>Job Queue</span><span>Control Add-ins</span><span>.NET</span><span>Azure</span><span>AL</span><span>C/AL</span><span>C#</span><span>Extensions</span><span>Events</span><span>RDLC</span><span>Word-Layouts</span><span>PowerShell</span><span>BcContainerHelper</span><span>Job Queue</span><span>Control Add-ins</span><span>.NET</span><span>Azure</span></div></div>
+<div class="wrap">
   <p class="sign">Abfahrt</p>
   <h2>Upgrades nach Business Central 29</h2>
   <p class="lede">Individuelle Objekte sind der Teil eines Systems, den Microsoft nicht mitliefert: die Anpassungen eines Unternehmens. Je mehr davon, desto schwieriger das Upgrade.</p>
@@ -143,9 +181,10 @@ p{margin:0}
 <style>
 .ways{list-style:none;margin:clamp(28px,4vw,56px) 0 0;padding:0;position:relative}
 .ways::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:8px;border-radius:4px;background:var(--petrol)}
+.ways::after{content:"";position:absolute;left:12px;top:0;bottom:0;width:8px;border-radius:4px;background:var(--sig);transform-origin:top;transform:scaleY(var(--w,0))}
 .way{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:10px 56px;align-items:baseline;padding:clamp(20px,2.6vw,34px) 0 clamp(20px,2.6vw,34px) 64px;border-top:1px solid var(--line)}
 .way:first-child{border-top:0}
-.way::before{content:"";position:absolute;left:0;top:clamp(20px,2.6vw,34px);width:32px;height:32px;border-radius:50%;background:var(--paper);border:8px solid var(--petrol)}
+.way::before{content:"";z-index:1;position:absolute;left:0;top:clamp(20px,2.6vw,34px);width:32px;height:32px;border-radius:50%;background:var(--paper);border:8px solid var(--petrol)}
 .way:nth-child(even)::before{border-color:var(--mint)}
 .way:last-child::before{border-color:var(--sig)}
 .way h3{font-size:clamp(22px,3vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.02}
@@ -158,7 +197,8 @@ p{margin:0}
 .mods{color:var(--mint);font-size:15px;font-stretch:85%;margin-top:20px;padding-top:16px;border-top:1px solid var(--hair)}
 @media(max-width:760px){.way{grid-template-columns:minmax(0,1fr);padding-left:52px}.daily{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band on-paper" id="arbeitsweise"><div class="wrap">
+<span class="anc" id="arbeitsweise"></span>
+<section class="band on-paper stk"><div class="wrap">
   <p class="sign">Haltestellen</p>
   <h2>So arbeite ich</h2>
   <ul class="ways">
@@ -208,7 +248,8 @@ p{margin:0}
 .row em{font-style:normal;color:var(--mint);font-size:15px;font-weight:600}
 @media(max-width:760px){.feature{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.portal{transform:none}}
 </style>
-<section class="band proj" id="projekte"><div class="wrap">
+<span class="anc" id="projekte"></span>
+<section class="band proj stk"><div class="wrap">
   <p class="sign">Eigene Strecken</p>
   <h2>Projekte</h2>
   <p class="lede">Ein Cloud-Projekt auf Azure, eigene Produkte rund um Business Central und Websites für Unternehmen aus Wien.</p>
@@ -260,7 +301,8 @@ p{margin:0}
 .next{margin-top:16px;color:var(--mute);font-size:16px}
 @media(max-width:760px){.certs{grid-template-columns:minmax(0,1fr)}.ticket{transform:none}}
 </style>
-<section class="band on-paper" id="zertifikate"><div class="wrap">
+<span class="anc" id="zertifikate"></span>
+<section class="band on-paper stk"><div class="wrap">
   <p class="sign">Fahrschein</p>
   <h2>Zertifikate</h2>
   <div class="certs">
@@ -299,7 +341,8 @@ p{margin:0}
 .line span{display:block;color:var(--dim);font-size:16px;margin-top:8px;line-height:1.45}
 @media(max-width:900px){.line{grid-template-columns:minmax(0,1fr);gap:28px}.line::before{left:15px;right:auto;top:0;bottom:0;width:10px;height:auto}.line li{padding:4px 0 0 64px}}
 </style>
-<section class="band career" id="werdegang"><div class="wrap">
+<span class="anc" id="werdegang"></span>
+<section class="band career stk"><div class="wrap">
   <p class="sign">Linienverlauf</p>
   <h2>Werdegang</h2>
   <ol class="line">
@@ -322,7 +365,8 @@ p{margin:0}
 .links a span::after{content:" ↗";font-weight:900}
 .links a:hover{background:var(--deep);color:var(--paper);padding-inline:28px}
 </style>
-<section class="band contact" id="kontakt"><div class="wrap">
+<span class="anc" id="kontakt"></span>
+<section class="band contact stk"><div class="wrap">
   <h2>Kontakt</h2>
   <p>Für fachlichen Austausch zu NAV, Business Central und AL erreichen Sie mich am besten über LinkedIn oder per E-Mail.</p>
   <div class="links">
@@ -341,6 +385,7 @@ footer{background:var(--night);color:var(--dim);font-size:14px;padding:20px max(
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--hair);padding-top:20px}
 @media(max-width:760px){.legal .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div class="stk last">
 <section class="legal" id="impressum"><div class="wrap">
   <div>
     <h2>Impressum</h2>
@@ -357,45 +402,95 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </div></section>
 <footer><div class="wrap"><span>Seif Amari · Wien</span><span><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span><span>Softwareentwicklung für Microsoft Dynamics NAV &amp; Business Central</span></div></footer>
+</div>
 
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const board=document.getElementById('ups');
-if('IntersectionObserver' in window&&!reduce){board.classList.add('pre');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){board.classList.remove('pre');o.disconnect()}},{threshold:.2}).observe(board)}
-const top=document.querySelector('.top'),links=[...document.querySelectorAll('.top nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
-const spy=()=>{const max=document.documentElement.scrollHeight-innerHeight;top.style.setProperty('--p',max>0?Math.min(1,scrollY/max):0);
-  const y=scrollY+innerHeight*.35;let k=-1;secs.forEach((x,i)=>{if(x&&x.offsetTop<=y)k=i});
-  links.forEach((a,i)=>{if(i===k){if(!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');const n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-n.offsetLeft-12,behavior:'smooth'})}}else a.removeAttribute('aria-current')})};
-addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const top=document.querySelector('.top'),links=[...document.querySelectorAll('.top nav a')];
+const ancs=[document.getElementById('start'),...links.map(a=>document.querySelector(a.getAttribute('href')))];
+const stk=[...document.querySelectorAll('.stk')];
+
+/* Abschnitte schieben sich übereinander: jeder bleibt an seiner Unterkante stehen */
+const setTops=()=>{if(reduce)return;stk.forEach(x=>{if(!x.classList.contains('last'))x.style.top=Math.min(0,innerHeight-x.offsetHeight)+'px'})};
+new ResizeObserver(setTops).observe(document.body);addEventListener('resize',setTops);
+
+/* Linie am Rand */
+const rail=document.getElementById('rail');
+const names=['Start',...links.map(a=>a.textContent)];
+const dots=ancs.map((x,i)=>{const d=document.createElement('a');d.href='#'+x.id;d.tabIndex=-1;d.style.top=`calc(24px + ${i/(ancs.length-1)}*(100% - 48px))`;d.innerHTML='<span>'+names[i]+'</span>';rail.appendChild(d);return d});
+
+/* Linienkarte: Scrollen fährt den Zug */
 const ST=["NAV 5.00","NAV 2009","NAV 2013","NAV 2018","BC 14","BC 29"];
-const s=document.getElementById('map');
-let anim=null,first=true;
+const s=document.getElementById('map'),rideEl=document.getElementById('ride'),pin=rideEl.querySelector('.pin');
+let geo=null,P0=reduce?1:0;
 const draw=()=>{
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   const vert=W<560;
-  const pts=ST.map((t,i)=>{const f=i/(ST.length-1);return vert?{x:W*.28,y:40+f*(H-90),t}:{x:40+f*(W-80),y:H*.62+(i%2?-28:28),t}});
+  const pts=ST.map((t,i)=>{const f=i/(ST.length-1);return vert?{x:W*.28,y:30+f*(H-70),t}:{x:40+f*(W-80),y:H*.58+(i%2?-28:28),t}});
   const a=pts[0],z=pts[pts.length-1];
   const std=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
-  const dir=vert?`M${a.x} ${a.y} C ${W*.95} ${a.y+40}, ${W*.95} ${z.y-40}, ${z.x} ${z.y}`:`M${a.x} ${a.y} C ${a.x+W*.25} ${H*.04}, ${z.x-W*.25} ${H*.04}, ${z.x} ${z.y}`;
-  const lab=(p,i)=>{const last=i===pts.length-1;const fs=last?20:15;const w=last?800:600;
-    if(vert)return `<text x="${p.x-22}" y="${p.y+5}" text-anchor="end" font-size="${fs}" font-weight="${w}" fill="${last?'#fff':'#cfe6e1'}">${p.t}</text>`;
-    const below=i%2===0;return `<text x="${p.x}" y="${p.y+(below?40:-26)}" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${last?'#fff':'#cfe6e1'}">${p.t}</text>`};
-  const stops=pts.map((p,i)=>{const end=i===0||i===pts.length-1;return `<circle cx="${p.x}" cy="${p.y}" r="${end?13:9}" fill="#f4faf8" stroke="${end?'#ff6b3d':'#63d6c1'}" stroke-width="${end?7:5}"/>`}).join('');
-  const cap=vert?`<text x="${W*.62}" y="${H*.5}" text-anchor="middle" font-size="15" font-weight="700" fill="#ff6b3d">direkt</text>`:`<text x="${W/2}" y="${H*.33}" text-anchor="middle" font-size="16" font-weight="700" fill="#ff6b3d">direkt: C/AL → AL, Daten in die Zielversion</text>`;
-  const std2=vert?`<text x="${a.x-22}" y="${H-12}" text-anchor="end" font-size="13" fill="#9fc2bb">Standardpfad</text>`:`<text x="${W/2}" y="${H-6}" text-anchor="middle" font-size="14" fill="#9fc2bb">Standardpfad: Code- und Daten-Upgrade an jeder Station</text>`;
+  const dir=vert?`M${a.x} ${a.y} C ${W*.98} ${a.y+40}, ${W*.98} ${z.y-40}, ${z.x} ${z.y}`:`M${a.x} ${a.y} C ${a.x+W*.25} ${H*.02}, ${z.x-W*.25} ${H*.02}, ${z.x} ${z.y}`;
+  const lab=(p,i)=>{const last=i===pts.length-1;const fs=last?22:15;const w=last?800:600;
+    if(vert)return `<text class="st${i}" x="${p.x-22}" y="${p.y+5}" text-anchor="end" font-size="${fs}" font-weight="${w}" fill="${last?'#fff':'#cfe6e1'}">${p.t}</text>`;
+    const below=i%2===0;return `<text class="st${i}" x="${p.x}" y="${p.y+(below?42:-28)}" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${last?'#fff':'#cfe6e1'}">${p.t}</text>`};
+  const stops=pts.map((p,i)=>{const end=i===0||i===pts.length-1;return `<circle class="st${i}" cx="${p.x}" cy="${p.y}" r="${end?14:9}" fill="#f4faf8" stroke="${end?'#ff6b3d':'#63d6c1'}" stroke-width="${end?8:5}"/>`}).join('');
+  const cap=vert?`<text x="${W*.64}" y="${H*.5}" text-anchor="middle" font-size="15" font-weight="700" fill="#ff6b3d">direkt</text>`:`<text x="${W/2}" y="${H*.3}" text-anchor="middle" font-size="17" font-weight="700" fill="#ff6b3d">direkt: C/AL → AL, Daten in die Zielversion</text>`;
+  const std2='';
   s.innerHTML=`<path d="${std}" fill="none" stroke="#63d6c1" stroke-opacity=".55" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="${std}" fill="none" stroke="#0c4744" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
-  <path id="dir" class="${first?'draw':''}" pathLength="1" d="${dir}" fill="none" stroke="#ff6b3d" stroke-width="14" stroke-linecap="round"/>
+  <path d="${dir}" fill="none" stroke="#ff6b3d" stroke-opacity=".22" stroke-width="14" stroke-linecap="round" stroke-dasharray="1 22"/>
+  <path id="dir" pathLength="1" stroke-dasharray="1" d="${dir}" fill="none" stroke="#ff6b3d" stroke-width="14" stroke-linecap="round"/>
+  <circle id="ring" cx="${z.x}" cy="${z.y}" r="14" fill="none" stroke="#ff6b3d" stroke-width="0"/>
   ${stops}${pts.map(lab).join('')}${cap}${std2}
-  <g id="cars">${[0,1,2].map(()=>`<rect width="20" height="20" rx="5" x="-10" y="-10" fill="#f4faf8" stroke="#082f2d" stroke-width="3"/>`).join('')}</g>`;
-  first=false;const path=s.querySelector('#dir'),L=path.getTotalLength(),cars=[...s.querySelectorAll('#cars rect')];
-  const place=t=>cars.forEach((c,k)=>{const f=((t/5200)+k/3)%1;const p=path.getPointAtLength(f*L);c.setAttribute('transform',`translate(${p.x} ${p.y})`)});
-  if(anim)cancelAnimationFrame(anim);
-  if(reduce){place(1800);return}
-  const loop=t=>{place(t);anim=requestAnimationFrame(loop)};anim=requestAnimationFrame(loop);
+  <g id="cars">${[0,1,2].map(k=>`<rect width="${22-k*3}" height="${22-k*3}" rx="5" x="${-(22-k*3)/2}" y="${-(22-k*3)/2}" fill="#f4faf8" stroke="#082f2d" stroke-width="3"/>`).join('')}</g>`;
+  const path=s.querySelector('#dir');
+  geo={vert,pts,path,L:path.getTotalLength(),cars:[...s.querySelectorAll('#cars rect')],ring:s.querySelector('#ring')};
+  ride(P0);
 };
-const ro=new ResizeObserver(draw);ro.observe(s);
+const ride=p=>{
+  P0=p;if(!geo)return;const v=.05+.95*p;
+  geo.path.style.strokeDashoffset=1-v;
+  let head=null;
+  geo.cars.forEach((c,k)=>{const f=clamp(v-k*.035);const q=geo.path.getPointAtLength(f*geo.L);if(!k)head=q;c.setAttribute('transform',`translate(${q.x} ${q.y})`)});
+  for(let i=1;i<geo.pts.length-1;i++){const passed=geo.vert?head.y>geo.pts[i].y:head.x>geo.pts[i].x;s.querySelectorAll('.st'+i).forEach(e=>e.classList.toggle('skip-st',passed))}
+  geo.ring.classList.toggle('arr',p>.97&&!reduce);
+  pin.style.setProperty('--p',p);
+};
+new ResizeObserver(draw).observe(s);
+
+/* Zahlen auf der Tafel zählen hoch */
+const board=document.getElementById('ups');
+const countUp=()=>board.querySelectorAll('.cnt').forEach(c=>{const t=c.firstChild;if(!t||t.nodeType!==3)return;const m=t.nodeValue.match(/^(.*?)(\d[\d.]*)(\D*)$/);if(!m)return;const n=+m[2].replace(/\./g,''),t0=performance.now();
+  const step=now=>{const k=clamp((now-t0)/1300),e=1-Math.pow(1-k,3);t.nodeValue=m[1]+Math.round(n*e).toLocaleString('de-DE')+m[3];if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+
+/* Einblenden beim Erreichen */
+if('IntersectionObserver' in window&&!reduce){
+  board.classList.add('pre');
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){board.classList.remove('pre');countUp();o.disconnect()}},{threshold:.2}).observe(board);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const x=e.target;x.classList.add('in');io.unobserve(x);setTimeout(()=>{x.classList.remove('rv','in');x.style.removeProperty('--i')},1600)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.dep,.way,.daily,.feature>*,.prod,.row,.ticket,.clist li,.line li,.links a').forEach(x=>{if(x.getBoundingClientRect().top>innerHeight){const sib=[...x.parentElement.children];x.style.setProperty('--i',Math.min(sib.indexOf(x),6));x.classList.add('rv');io.observe(x)}});
+}
+
+/* ein Durchlauf pro Bild */
+const ways=document.querySelector('.ways');
+let tick=false;
+const frame=()=>{tick=false;
+  const max=document.documentElement.scrollHeight-innerHeight;top.style.setProperty('--p',max>0?clamp(scrollY/max):0);
+  const y=scrollY+innerHeight*.35;let k=0;ancs.forEach((x,i)=>{if(x.offsetTop<=y)k=i});
+  links.forEach((a,i)=>{if(i===k-1){if(!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');const n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-n.offsetLeft-12,behavior:'smooth'})}}else a.removeAttribute('aria-current')});
+  const a0=ancs[k].offsetTop,a1=k<ancs.length-1?ancs[k+1].offsetTop:max+innerHeight*.35;
+  rail.style.setProperty('--r',clamp((k+clamp((y-a0)/Math.max(1,a1-a0)))/(ancs.length-1)));
+  dots.forEach((d,i)=>d.classList.toggle('on',i<=k));
+  if(reduce)return;
+  const r=rideEl.getBoundingClientRect(),start=innerHeight*.5,span=start-64+r.height-pin.offsetHeight;
+  ride(clamp((start-r.top)/span));
+  stk.forEach((x,i)=>{const n=stk[i+1];if(!n||!i)return;x.style.setProperty('--c',clamp((innerHeight-n.getBoundingClientRect().top)/innerHeight).toFixed(3))});
+  const w=ways.getBoundingClientRect();ways.style.setProperty('--w',clamp((innerHeight*.72-w.top)/w.height));
+};
+const req=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);setTops();frame();
 
 const P=document.getElementById('portal');
 const tiles=[["Gemeldet","#63d6c1"],["In Prüfung","#63d6c1"],["Beauftragt","#ff6b3d"],["Erledigt","#f4faf8"]];
